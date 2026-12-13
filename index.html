@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Daymark — Make room for consistency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="welcome-view" class="welcome-view view">
+    <nav class="site-nav">
+      <a class="wordmark" href="#" aria-label="Daymark home"><span class="brand-mark"></span>daymark</a>
+      <div class="nav-actions">
+        <button class="button button-quiet" data-view="login">Log in</button>
+        <button class="button button-dark" data-view="register">Get started</button>
+      </div>
+    </nav>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p>
+        <h1>Make time for<br><em>what matters.</em></h1>
+        <p class="hero-description">A quiet place to build habits, keep a record of your days, and see how far a little consistency can take you.</p>
+        <div class="hero-actions">
+          <button class="button button-dark button-large" data-view="register">Create your space <span aria-hidden="true">→</span></button>
+          <span class="micro-copy">Free to start. Yours to grow.</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Preview of a habit journal">
+        <div class="preview-card preview-main">
+          <div class="preview-top"><span class="eyebrow">YOUR DAY, IN FOCUS</span><span class="tiny-dot"></span></div>
+          <p class="preview-date">MONDAY, 12 MAY</p>
+          <h2>Build something<br>good today.</h2>
+          <div class="preview-habit">
+            <span class="habit-symbol">01</span><div><strong>Code a website</strong><small>Day 08 of showing up</small></div><span class="preview-check">✓</span>
+          </div>
+          <div class="preview-progress"><span></span></div>
+          <p class="preview-note">“Made the navigation responsive. Small wins count.”</p>
+        </div>
+        <div class="preview-sticker"><strong>08</strong><span>DAY STREAK</span></div>
+        <div class="art-circle"></div>
+      </div>
+    </section>
+    <section class="intro-strip">
+      <div><span class="strip-number">01</span><strong>Choose what matters</strong><p>Create a habit around anything you want to make time for.</p></div>
+      <div><span class="strip-number">02</span><strong>Write it down</strong><p>Keep a daily note about what happened and how it went.</p></div>
+      <div><span class="strip-number">03</span><strong>Look back</strong><p>Build your streak and revisit the story of your progress.</p></div>
+    </section>
+    <footer class="site-footer"><span>daymark</span><span>A calmer way to stay consistent.</span></footer>
+  </main>
+
+  <main id="auth-view" class="auth-view view hidden">
+    <a class="wordmark auth-brand" href="#" data-view="welcome"><span class="brand-mark"></span>daymark</a>
+    <section class="auth-panel">
+      <button class="back-link" data-view="welcome">← Back to home</button>
+      <p class="eyebrow" id="auth-eyebrow">YOUR SPACE STARTS HERE</p>
+      <h1 id="auth-title">Create your account.</h1>
+      <p class="auth-subtitle" id="auth-subtitle">A few details, then you're ready to begin.</p>
+      <form id="auth-form">
+        <label id="name-field" class="field hidden">Your name<input id="full-name" type="text" autocomplete="name" placeholder="How should we call you?"></label>
+        <label class="field">Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="field">Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required></label>
+        <button id="auth-submit" class="button button-dark button-full button-large" type="submit">Create account</button>
+      </form>
+      <p class="auth-switch" id="auth-switch">Already have an account? <button data-view="login">Log in</button></p>
+      <p class="auth-footnote">Your habits and journal entries are private to your account.</p>
+    </section>
+  </main>
+
+  <main id="app-view" class="app-view view hidden">
+    <header class="app-header">
+      <a class="wordmark" href="#" data-action="dashboard"><span class="brand-mark"></span>daymark</a>
+      <div class="header-right"><span id="user-greeting" class="user-greeting"></span><button id="logout-button" class="button button-quiet">Log out</button></div>
+    </header>
+    <section id="dashboard-screen" class="dashboard-screen">
+      <div class="dashboard-heading">
+        <div><p class="eyebrow" id="today-label">YOUR SPACE</p><h1 id="dashboard-title">A fresh start.</h1><p class="muted">Show up for the things you want to grow.</p></div>
+        <button id="new-habit-button" class="button button-dark add-button"><span class="plus">+</span> New habit</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-label">ACTIVE HABITS</span><strong id="active-count">0</strong></div>
+        <div class="stat"><span class="stat-label">CHECK-INS TODAY</span><strong id="today-count">0</strong></div>
+        <div class="stat"><span class="stat-label">TOTAL CHECK-INS</span><strong id="total-count">0</strong></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>Your habits</h2></div><span id="habit-count-label" class="muted small"></span></div>
+      <div id="habits-grid" class="habits-grid"></div>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-symbol">+</div><h3>Nothing here just yet.</h3><p>Create your first habit. It can be anything you want to make time for.</p><button class="button button-outline" id="empty-add-button">Create a habit</button>
+      </div>
+    </section>
+
+    <section id="habit-screen" class="habit-screen hidden">
+      <button class="back-link" id="back-dashboard">← All habits</button>
+      <div class="habit-heading">
+        <div><p class="eyebrow">YOUR HABIT JOURNAL</p><h1 id="habit-title">Habit name</h1><p id="habit-description" class="muted"></p></div>
+        <div class="streak-box"><strong id="habit-streak">0</strong><span>DAY STREAK</span></div>
+      </div>
+      <div class="journal-layout">
+        <section class="journal-panel">
+          <div class="journal-top"><div><p class="eyebrow">DAILY REFLECTION</p><h2 id="journal-date-title">Today</h2></div><span id="entry-status" class="entry-status">Not checked in</span></div>
+          <p class="journal-prompt">What did you work on? How did it go?</p>
+          <label class="field journal-field"><span>Your notes</span><textarea id="entry-notes" rows="8" placeholder="Write a little about today's progress..."></textarea></label>
+          <div class="journal-bottom"><span id="save-hint" class="muted small">Your entry is saved when you press save.</span><div class="journal-actions"><button id="save-entry" class="button button-outline">Save notes</button><button id="check-in" class="button button-dark">Check in today</button></div></div>
+        </section>
+        <aside class="calendar-panel">
+          <div class="calendar-header"><button id="prev-month" class="calendar-arrow" aria-label="Previous month">‹</button><h3 id="calendar-month">Month 2026</h3><button id="next-month" class="calendar-arrow" aria-label="Next month">›</button></div>
+          <div class="calendar-grid calendar-weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div id="calendar-days" class="calendar-grid"></div>
+          <div class="calendar-legend"><span><i class="legend-dot done"></i> Checked in</span><span><i class="legend-dot selected"></i> Selected</span></div>
+          <p class="calendar-help">Select a date to revisit that day's entry.</p>
+        </aside>
+      </div>
+      <div class="history-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Recent entries</h2></div></div>
+      <div id="entry-history" class="entry-history"></div>
+      <div class="habit-tools"><button id="delete-habit" class="text-danger">Delete this habit</button></div>
+    </section>
+    <footer class="app-footer">daymark <span>Small steps still move you forward.</span></footer>
+  </main>
+
+  <dialog id="habit-dialog" class="modal">
+    <form id="habit-form" class="modal-content">
+      <button type="button" class="modal-close" id="close-habit-dialog" aria-label="Close">×</button>
+      <p class="eyebrow">MAKE IT YOURS</p><h2>Create a habit</h2><p class="muted">Choose something you want to show up for.</p>
+      <label class="field">Habit name<input id="habit-name" maxlength="70" placeholder="e.g. Code a website" required></label>
+      <label class="field">A little more about it <span class="optional">(optional)</span><textarea id="habit-description-input" rows="3" maxlength="240" placeholder="What are you working towards?"></textarea></label>
+      <button class="button button-dark button-full button-large" type="submit">Create habit</button>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
